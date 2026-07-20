@@ -1,15 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechPulse - AI & Tech News Daily</title>
-    <meta name="description" content="Latest AI and technology news, tutorials, and trends.">
+    <title>TechPulse - #1 AI & Tech News Blog 2026</title>
+    <meta name="description" content="Your daily source for AI news, tech reviews, and digital lifestyle. Stay ahead with TechPulse.">
+    <meta name="keywords" content="AI, artificial intelligence, technology, gadgets, reviews, tech news, 2026">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://techpulse.com/">
+    <meta property="og:title" content="TechPulse - #1 AI & Tech News Blog">
+    <meta property="og:description" content="Your daily source for AI news, tech reviews, and digital lifestyle.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="TechPulse - #1 AI & Tech News Blog">
+    <meta property="twitter:description" content="Your daily source for AI news, tech reviews, and digital lifestyle.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=80">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "TechPulse",
+        "url": "https://techpulse.com",
+        "description": "Your daily source for AI news, tech reviews, and digital lifestyle.",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://techpulse.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Google Analytics 4 - Remplace GA-XXXX par ton ID -->
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=GA-XXXX"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -19,153 +53,354 @@
     </script>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">⚡</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <p>Loading TechPulse...</p>
+        </div>
+    </div>
+
     <!-- Header -->
-    <header class="header">
+    <header class="header" id="header">
         <nav class="nav">
             <a href="index.html" class="logo">
                 <span class="logo-icon">⚡</span>
-                <span class="logo-text">TechPulse</span>
+                <span class="logo-text">Tech<span class="gradient-text">Pulse</span></span>
             </a>
-            <div class="menu-burger" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
+            
+            <div class="search-bar" id="searchBar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search articles..." oninput="handleSearch(this.value)">
+                <kbd>ESC</kbd>
             </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home" onclick="trackNav('Home')">Home</a></li>
-                <li><a href="#ai" onclick="trackNav('AI')">AI</a></li>
-                <li><a href="#gadgets" onclick="trackNav('Gadgets')">Gadgets</a></li>
-                <li><a href="#howto" onclick="trackNav('How-To')">How-To</a></li>
+            
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="menu-burger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" onclick="trackNav('Home')"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#featured" onclick="trackNav('Featured')"><i class="fas fa-fire"></i> Featured</a></li>
+                <li><a href="#articles" onclick="trackNav('Articles')"><i class="fas fa-newspaper"></i> Articles</a></li>
+                <li><a href="#videos" onclick="trackNav('Videos')"><i class="fas fa-play-circle"></i> Videos</a></li>
+                <li><a href="#newsletter" onclick="trackNav('Newsletter')"><i class="fas fa-envelope"></i> Newsletter</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- Search Results Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-results" id="searchResults">
+            <!-- Results loaded here -->
+        </div>
+    </div>
+
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-bg">
-            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80" alt="AI Background">
+            <div class="hero-slideshow">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1920&q=80" alt="AI" class="active">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80" alt="Tech">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&q=80" alt="Code">
+            </div>
+            <div class="hero-overlay"></div>
         </div>
-        <div class="hero-content">
-            <span class="hero-badge">🔥 #1 AI & Tech Blog</span>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <span class="hero-badge">🔥 #1 AI & Tech Blog in 2026</span>
             <h1>Your Daily Dose of <span class="gradient-text">AI & Tech</span></h1>
             <p>Stay ahead with the latest artificial intelligence news, gadget reviews, and tech tutorials from around the world.</p>
             <div class="hero-buttons">
-                <a href="#ai" class="btn btn-primary" onclick="trackCTA('Explore Articles')">
+                <a href="#featured" class="btn btn-primary" onclick="trackCTA('Explore')">
                     <i class="fas fa-rocket"></i> Explore Articles
                 </a>
-                <a href="#newsletter" class="btn btn-secondary" onclick="trackCTA('Subscribe')">
-                    <i class="fas fa-bell"></i> Subscribe
+                <a href="#newsletter" class="btn btn-glass" onclick="trackCTA('Subscribe')">
+                    <i class="fas fa-bell"></i> Subscribe Free
                 </a>
             </div>
         </div>
+        <div class="hero-scroll" onclick="scrollToSection('featured')">
+            <span>Scroll Down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
         <div class="hero-stats">
-            <div class="stat">
-                <span class="stat-number">100+</span>
+            <div class="stat" data-aos="fade-up" data-aos-delay="200">
+                <span class="stat-number" id="statArticles">150+</span>
                 <span class="stat-label">Articles</span>
             </div>
-            <div class="stat">
-                <span class="stat-number">50K+</span>
-                <span class="stat-label">Readers</span>
+            <div class="stat" data-aos="fade-up" data-aos-delay="400">
+                <span class="stat-number">75K+</span>
+                <span class="stat-label">Monthly Readers</span>
             </div>
-            <div class="stat">
+            <div class="stat" data-aos="fade-up" data-aos-delay="600">
                 <span class="stat-number">Daily</span>
-                <span class="stat-label">Updates</span>
+                <span class="stat-label">Fresh Content</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-filter" id="categories">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterArticles('all')">
+                    <i class="fas fa-th"></i> All
+                </button>
+                <button class="filter-btn" onclick="filterArticles('AI')">
+                    <i class="fas fa-robot"></i> AI
+                </button>
+                <button class="filter-btn" onclick="filterArticles('Gadgets')">
+                    <i class="fas fa-mobile-alt"></i> Gadgets
+                </button>
+                <button class="filter-btn" onclick="filterArticles('How-To')">
+                    <i class="fas fa-lightbulb"></i> How-To
+                </button>
+                <button class="filter-btn" onclick="filterArticles('News')">
+                    <i class="fas fa-newspaper"></i> News
+                </button>
+                <button class="filter-btn" onclick="filterArticles('Reviews')">
+                    <i class="fas fa-star"></i> Reviews
+                </button>
             </div>
         </div>
     </section>
 
     <!-- Featured Section -->
-    <section class="featured" id="ai">
+    <section class="section featured" id="featured">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Featured</span>
-                <h2>Latest in <span class="gradient-text">Artificial Intelligence</span></h2>
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-fire"></i> Featured</span>
+                <h2>Trending <span class="gradient-text">Now</span></h2>
+                <p>The most popular articles this week</p>
             </div>
-            <div class="featured-grid" id="featured-articles">
-                <!-- Articles loaded dynamically -->
+            <div class="featured-grid" id="featuredGrid">
+                <!-- Featured article (large) -->
+                <article class="featured-card featured-large" data-aos="fade-up">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="GPT-5" loading="lazy">
+                        <span class="card-badge">AI</span>
+                        <span class="card-readtime"><i class="fas fa-clock"></i> 8 min</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> Jan 15, 2026</span>
+                            <span><i class="fas fa-eye"></i> 24.5K views</span>
+                        </div>
+                        <h3>GPT-5 is Here: Everything You Need to Know About OpenAI's Latest Model</h3>
+                        <p>OpenAI just dropped GPT-5, and it's a game-changer. From multimodal capabilities to 10x faster processing, here's what makes this model revolutionary.</p>
+                        <a href="article.html?id=0" class="read-more" onclick="trackArticle('GPT-5 Review')">
+                            Read Full Article <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Featured cards (small) -->
+                <article class="featured-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Gadgets" loading="lazy">
+                        <span class="card-badge">Gadgets</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> Jan 12, 2026</span>
+                        </div>
+                        <h3>5 AI Gadgets That Will Transform Your Daily Life in 2026</h3>
+                        <p>From smart rings to AR glasses, these are the must-have tech gadgets of the year.</p>
+                        <a href="article.html?id=1" class="read-more" onclick="trackArticle('AI Gadgets')">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="featured-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80" alt="How-To" loading="lazy">
+                        <span class="card-badge">How-To</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> Jan 10, 2026</span>
+                        </div>
+                        <h3>How to Build a profitable Website with AI in 2026 (Step-by-Step)</h3>
+                        <p>Complete guide to creating a money-making website using AI tools. No coding required.</p>
+                        <a href="article.html?id=2" class="read-more" onclick="trackArticle('Build Website')">
+                            Read More <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Articles Grid -->
-    <section class="articles-section" id="gadgets">
+    <section class="section articles-section" id="articles">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Trending</span>
-                <h2>Popular <span class="gradient-text">Articles</span></h2>
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-newspaper"></i> Latest</span>
+                <h2>Fresh <span class="gradient-text">Articles</span></h2>
+                <p>Stay updated with the latest in tech and AI</p>
             </div>
-            <div class="articles-grid" id="articles-grid">
+            <div class="articles-grid" id="articlesGrid">
                 <!-- Articles loaded dynamically -->
+            </div>
+            <div class="load-more" data-aos="fade-up">
+                <button class="btn btn-outline" onclick="loadMoreArticles()">
+                    <i class="fas fa-plus"></i> Load More Articles
+                </button>
             </div>
         </div>
     </section>
 
     <!-- Video Section -->
-    <section class="video-section" id="howto">
+    <section class="section video-section" id="videos">
         <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Watch</span>
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge"><i class="fas fa-play-circle"></i> Watch</span>
                 <h2>Featured <span class="gradient-text">Videos</span></h2>
+                <p>Watch our latest tech tutorials and reviews</p>
             </div>
-            <div class="video-grid" id="video-grid">
-                <!-- Videos loaded dynamically -->
+            <div class="video-grid" id="videoGrid">
+                <div class="video-card" data-aos="fade-up">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="Video" loading="lazy">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">12:34</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Tutorial</span>
+                        <h4>How to Use ChatGPT Like a Pro in 2026</h4>
+                        <span><i class="fas fa-eye"></i> 45K views • 2 days ago</span>
+                    </div>
+                </div>
+                <div class="video-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=600&q=80" alt="Video" loading="lazy">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">8:21</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">Review</span>
+                        <h4>Samsung Galaxy Ring 2 - 2 Week Review</h4>
+                        <span><i class="fas fa-eye"></i> 32K views • 5 days ago</span>
+                    </div>
+                </div>
+                <div class="video-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80" alt="Video" loading="lazy">
+                        <div class="play-button"><i class="fas fa-play"></i></div>
+                        <span class="video-duration">15:47</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">AI Tools</span>
+                        <h4>10 FREE AI Tools You NEED to Try Right Now</h4>
+                        <span><i class="fas fa-eye"></i> 67K views • 1 week ago</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Newsletter -->
-    <section class="newsletter" id="newsletter">
+    <section class="section newsletter" id="newsletter">
         <div class="newsletter-bg">
-            <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80" alt="Newsletter Background">
+            <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80" alt="Newsletter" loading="lazy">
         </div>
-        <div class="newsletter-content">
-            <i class="fas fa-envelope newsletter-icon"></i>
-            <h2>Stay Updated</h2>
-            <p>Get the latest AI & Tech news delivered to your inbox every week.</p>
+        <div class="newsletter-content" data-aos="zoom-in">
+            <div class="newsletter-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h2>Join <span class="gradient-text">75,000+</span> Tech Enthusiasts</h2>
+            <p>Get exclusive AI insights, tech reviews, and digital tips delivered to your inbox every week. No spam, unsubscribe anytime.</p>
             <form class="newsletter-form" onsubmit="handleSubscribe(event)">
                 <div class="input-group">
-                    <input type="email" placeholder="Enter your email" required>
-                    <button type="submit" onclick="trackCTA('Newsletter Subscribe')">
-                        <i class="fas fa-paper-plane"></i> Subscribe
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">
+                        Subscribe <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
             </form>
-            <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+            <div class="newsletter-trust">
+                <span><i class="fas fa-check-circle"></i> Free forever</span>
+                <span><i class="fas fa-check-circle"></i> No spam</span>
+                <span><i class="fas fa-check-circle"></i> Unsubscribe anytime</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- AdSense Banner -->
+    <section class="ad-section">
+        <div class="container">
+            <div class="ad-banner">
+                <!-- AdSense - Remplace ca-pub-XXXX par ton ID -->
+                <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+                <div class="ad-placeholder">
+                    <span>Advertisement</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-grid">
+            <div class="footer-top">
                 <div class="footer-brand">
                     <a href="index.html" class="logo">
                         <span class="logo-icon">⚡</span>
-                        <span class="logo-text">TechPulse</span>
+                        <span class="logo-text">Tech<span class="gradient-text">Pulse</span></span>
                     </a>
-                    <p>Your daily source for AI and tech news from around the world.</p>
+                    <p>Your daily source for AI news, tech reviews, and digital lifestyle. Stay ahead with the latest technology trends.</p>
+                    <div class="social-links">
+                        <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
                 </div>
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#ai">AI News</a></li>
-                        <li><a href="#gadgets">Gadgets</a></li>
-                        <li><a href="#howto">How-To</a></li>
+                        <li><a href="#featured">Featured</a></li>
+                        <li><a href="#articles">Articles</a></li>
+                        <li><a href="#videos">Videos</a></li>
+                        <li><a href="#newsletter">Newsletter</a></li>
                     </ul>
                 </div>
-                <div class="footer-social">
-                    <h4>Follow Us</h4>
-                    <div class="social-links">
-                        <a href="https://twitter.com" target="_blank" rel="noopener" onclick="trackSocial('Twitter')"><i class="fab fa-twitter"></i></a>
-                        <a href="https://youtube.com" target="_blank" rel="noopener" onclick="trackSocial('YouTube')"><i class="fab fa-youtube"></i></a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener" onclick="trackSocial('LinkedIn')"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://instagram.com" target="_blank" rel="noopener" onclick="trackSocial('Instagram')"><i class="fab fa-instagram"></i></a>
-                    </div>
+                <div class="footer-links">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#articles" onclick="filterArticles('AI')">AI & Machine Learning</a></li>
+                        <li><a href="#articles" onclick="filterArticles('Gadgets')">Gadgets & Reviews</a></li>
+                        <li><a href="#articles" onclick="filterArticles('How-To')">How-To Guides</a></li>
+                        <li><a href="#articles" onclick="filterArticles('News')">Tech News</a></li>
+                        <li><a href="#articles" onclick="filterArticles('Reviews')">Product Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 TechPulse. All rights reserved.</p>
+                <p>&copy; 2026 TechPulse. All rights reserved. Made with <i class="fas fa-heart" style="color: #e74c3c;"></i> for tech enthusiasts.</p>
             </div>
         </div>
     </footer>
@@ -175,310 +410,8 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script>
-        // ==================== TRACKING ====================
-        
-        // Track page view
-        function trackPageView(page) {
-            gtag('event', 'page_view', { page_title: page });
-        }
-        
-        // Track navigation clicks
-        function trackNav(section) {
-            gtag('event', 'navigation_click', { section: section });
-            console.log('📊 Track: Nav -', section);
-        }
-        
-        // Track CTA clicks
-        function trackCTA(name) {
-            gtag('event', 'cta_click', { cta_name: name });
-            console.log('📊 Track: CTA -', name);
-        }
-        
-        // Track article clicks
-        function trackArticle(title, category) {
-            gtag('event', 'article_click', { 
-                article_title: title,
-                article_category: category 
-            });
-            console.log('📊 Track: Article -', title);
-        }
-        
-        // Track social clicks
-        function trackSocial(platform) {
-            gtag('event', 'social_click', { platform: platform });
-            console.log('📊 Track: Social -', platform);
-        }
-        
-        // Track video plays
-        function trackVideo(title) {
-            gtag('event', 'video_play', { video_title: title });
-            console.log('📊 Track: Video -', title);
-        }
-        
-        // Track newsletter subscription
-        function trackNewsletter(email) {
-            gtag('event', 'newsletter_subscribe', { email: email });
-            console.log('📊 Track: Newsletter -', email);
-        }
-
-        // ==================== ARTICLES ====================
-        
-        let articles = JSON.parse(localStorage.getItem('techpulse-articles')) || [];
-        
-        document.addEventListener('DOMContentLoaded', () => {
-            trackPageView('Home');
-            loadFeaturedArticles();
-            loadAllArticles();
-            loadVideos();
-            initScrollEffects();
-        });
-
-        function loadFeaturedArticles() {
-            const container = document.getElementById('featured-articles');
-            const featured = articles.filter(a => a.status === 'published' && a.image).slice(0, 3);
-            
-            if (featured.length === 0) {
-                container.innerHTML = getDefaultFeatured();
-                return;
-            }
-
-            container.innerHTML = featured.map((article, idx) => `
-                <article class="featured-card" onclick="trackArticle('${article.title.replace(/'/g, "\\'")}', '${article.category}')">
-                    <div class="featured-image">
-                        <img src="${article.image}" alt="${article.title}">
-                        <span class="featured-badge">${article.category}</span>
-                    </div>
-                    <div class="featured-content">
-                        <div class="featured-meta">
-                            <span><i class="fas fa-calendar"></i> ${article.date}</span>
-                            <span><i class="fas fa-clock"></i> ${Math.ceil(article.content.length / 1000)} min read</span>
-                        </div>
-                        <h3>${article.title}</h3>
-                        <p>${article.excerpt}</p>
-                        <a href="article.html?id=${articles.indexOf(article)}" class="btn btn-primary btn-sm">
-                            Read More <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function loadAllArticles() {
-            const container = document.getElementById('articles-grid');
-            const published = articles.filter(a => a.status === 'published');
-            
-            if (published.length === 0) {
-                container.innerHTML = getDefaultArticles();
-                return;
-            }
-
-            container.innerHTML = published.map((article, idx) => `
-                <article class="article-card" onclick="trackArticle('${article.title.replace(/'/g, "\\'")}', '${article.category}')">
-                    <div class="article-image">
-                        <img src="${article.image || getDefaultImage(article.category)}" alt="${article.title}">
-                        <span class="article-category">${article.category}</span>
-                    </div>
-                    <div class="article-content">
-                        <div class="article-meta">
-                            <span><i class="fas fa-calendar"></i> ${article.date}</span>
-                            <span><i class="fas fa-clock"></i> ${Math.ceil(article.content.length / 1000)} min</span>
-                        </div>
-                        <h3>${article.title}</h3>
-                        <p>${article.excerpt}</p>
-                        <a href="article.html?id=${articles.indexOf(article)}" class="read-more">
-                            Read More <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function loadVideos() {
-            const container = document.getElementById('video-grid');
-            const videos = articles.filter(a => a.status === 'published' && a.video);
-            
-            if (videos.length === 0) {
-                container.innerHTML = getDefaultVideos();
-                return;
-            }
-
-            container.innerHTML = videos.map(article => `
-                <div class="video-card" onclick="trackVideo('${article.title.replace(/'/g, "\\'")}')">
-                    <div class="video-embed">
-                        <iframe src="${article.video}" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-content">
-                        <span class="video-category">${article.category}</span>
-                        <h4>${article.title}</h4>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ==================== DEFAULT CONTENT ====================
-        
-        function getDefaultFeatured() {
-            return `
-                <article class="featured-card" onclick="trackArticle('GPT-5 is Here', 'AI')">
-                    <div class="featured-image">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="AI">
-                        <span class="featured-badge">AI</span>
-                    </div>
-                    <div class="featured-content">
-                        <div class="featured-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 15, 2026</span>
-                            <span><i class="fas fa-clock"></i> 5 min read</span>
-                        </div>
-                        <h3>GPT-5 is Here: What You Need to Know</h3>
-                        <p>The latest AI model from OpenAI brings unprecedented capabilities.</p>
-                        <a href="article.html?id=0" class="btn btn-primary btn-sm">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="featured-card" onclick="trackArticle('5 AI Gadgets', 'Gadgets')">
-                    <div class="featured-image">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80" alt="Tech">
-                        <span class="featured-badge">Gadgets</span>
-                    </div>
-                    <div class="featured-content">
-                        <div class="featured-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 12, 2026</span>
-                            <span><i class="fas fa-clock"></i> 7 min read</span>
-                        </div>
-                        <h3>5 AI Gadgets That Will Change Your Life</h3>
-                        <p>From smart rings to AI-powered glasses, these gadgets are redefining tech.</p>
-                        <a href="article.html?id=1" class="btn btn-primary btn-sm">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="featured-card" onclick="trackArticle('How to Use AI', 'How-To')">
-                    <div class="featured-image">
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="How-To">
-                        <span class="featured-badge">How-To</span>
-                    </div>
-                    <div class="featured-content">
-                        <div class="featured-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 10, 2026</span>
-                            <span><i class="fas fa-clock"></i> 6 min read</span>
-                        </div>
-                        <h3>How to Use AI to Boost Productivity</h3>
-                        <p>Practical tips to leverage AI in your daily workflow.</p>
-                        <a href="article.html?id=2" class="btn btn-primary btn-sm">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-            `;
-        }
-
-        function getDefaultArticles() {
-            return `
-                <article class="article-card" onclick="trackArticle('Best Free AI Tools', 'AI')">
-                    <div class="article-image">
-                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80" alt="AI Tools">
-                        <span class="article-category">AI</span>
-                    </div>
-                    <div class="article-content">
-                        <div class="article-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 8, 2026</span>
-                            <span><i class="fas fa-clock"></i> 8 min</span>
-                        </div>
-                        <h3>Best Free AI Tools You Should Try</h3>
-                        <p>A curated list of powerful AI tools that won't cost you a dime.</p>
-                        <a href="article.html?id=3" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="article-card" onclick="trackArticle('Build Your First Website', 'How-To')">
-                    <div class="article-image">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Website">
-                        <span class="article-category">How-To</span>
-                    </div>
-                    <div class="article-content">
-                        <div class="article-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 5, 2026</span>
-                            <span><i class="fas fa-clock"></i> 10 min</span>
-                        </div>
-                        <h3>Build Your First Website with AI</h3>
-                        <p>Step-by-step tutorial on creating a website using AI assistants.</p>
-                        <a href="article.html?id=4" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-                <article class="article-card" onclick="trackArticle('Samsung Galaxy Ring 2', 'Gadgets')">
-                    <div class="article-image">
-                        <img src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=600&q=80" alt="Gadget">
-                        <span class="article-category">Gadgets</span>
-                    </div>
-                    <div class="article-content">
-                        <div class="article-meta">
-                            <span><i class="fas fa-calendar"></i> Jan 3, 2026</span>
-                            <span><i class="fas fa-clock"></i> 6 min</span>
-                        </div>
-                        <h3>Samsung Galaxy Ring 2 Review</h3>
-                        <p>We tested the latest smart ring for two weeks.</p>
-                        <a href="article.html?id=5" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </article>
-            `;
-        }
-
-        function getDefaultVideos() {
-            return `
-                <div class="video-card" onclick="trackVideo('How to Use AI in 2026')">
-                    <div class="video-embed">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-content">
-                        <span class="video-category">Tutorial</span>
-                        <h4>How to Use AI in 2026</h4>
-                    </div>
-                </div>
-                <div class="video-card" onclick="trackVideo('Top AI Gadgets Review')">
-                    <div class="video-embed">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-content">
-                        <span class="video-category">Review</span>
-                        <h4>Top AI Gadgets Review</h4>
-                    </div>
-                </div>
-            `;
-        }
-
-        function getDefaultImage(category) {
-            const images = {
-                'AI': 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80',
-                'Gadgets': 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
-                'How-To': 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80',
-                'News': 'https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=600&q=80'
-            };
-            return images[category] || images['AI'];
-        }
-
-        // ==================== UTILITIES ====================
-        
-        function toggleMenu() {
-            document.getElementById('nav-menu').classList.toggle('active');
-        }
-
-        function initScrollEffects() {
-            window.addEventListener('scroll', () => {
-                const backToTop = document.getElementById('backToTop');
-                if (window.scrollY > 500) {
-                    backToTop.classList.add('visible');
-                } else {
-                    backToTop.classList.remove('visible');
-                }
-            });
-        }
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function handleSubscribe(e) {
-            e.preventDefault();
-            const email = e.target.querySelector('input').value;
-            trackNewsletter(email);
-            alert('Thanks for subscribing! 🎉');
-            e.target.reset();
-        }
-    </script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
